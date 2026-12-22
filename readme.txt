@@ -4,7 +4,7 @@ Tags: content-moderation, submissions, community, reports
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.14
+Stable tag: 0.5.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,13 +16,15 @@ Parva Shield is the approval layer between submission and publication. Visitor s
 
 This connector release includes:
 * Site-specific credential connection and diagnostics.
-* A visitor submission form shortcode with optional image and video attachments (up to five files, 20 MB each).
+* A visitor submission form shortcode with optional image and video attachments (up to five files, 20 MB each, or less if the WordPress server's upload limits are lower).
 * A report-content form shortcode.
 * Signed moderation hand-off that creates an unpublished WordPress draft after approval.
 * Draft tracking to prevent duplicate posts for the same submission.
 * Private media storage with signed uploads; attachments enter the dedicated moderator media-review queue.
 * Server-to-server HTTPS requests; credentials are not exposed to visitor browsers.
 * A branded Parva Shield settings header.
+
+The forms work on cached pages: a small script fetches a fresh security token just before sending. If a form cannot be sent, the visitor sees the reason and the form is shown again with their entries filled in.
 
 == External Services ==
 
@@ -64,11 +66,28 @@ Please review these policies before connecting the plugin. Use of the Parva Shie
 
 Place the report shortcode on the WordPress post created by Parva Shield. The plugin automatically reads the internal submission reference saved on that post; customers do not need to copy or enter a UUID. The cloud API checks that the submission belongs to this connected website and is approved or published.
 
+== Uninstalling ==
+
+Deleting the plugin removes its connection settings, its internal lookup entries and any form entries still waiting to be shown again. Posts and media created from approved submissions are part of your site's content and are kept.
+
 == Security ==
 
 The connection credential is stored as a WordPress server-side option and sent only in server-to-server HTTPS requests. The cloud stores only a SHA-256 hash of the credential. Do not share the credential or place it in page content.
 
 == Changelog ==
+
+= 0.5.15 =
+* Forms keep working on cached pages: the form script fetches a fresh security token before sending, and an expired form is shown again with the visitor's entries instead of a "Security check failed" page.
+* When a submission or report cannot be sent, the form is shown again with the visitor's entries and the actual reason (for example, a validation message from Parva Shield, a connection problem or a service outage). Messages are no longer passed in the page address, so they cannot be spoofed with a crafted link.
+* Uploads larger than the server accepts now return to the form with a clear message instead of a blank page. The form shows the server's real per-file and total limits, and the browser checks files before sending.
+* When some attachments fail, the confirmation names each file and the reason.
+* Retrying a draft from Parva Shield no longer overwrites, unpublishes or moves back to draft a post that already exists; it only adds approved media that is still missing. A post moved to the bin is replaced with a new draft.
+* The draft endpoint checks the Parva Shield signature in its permission callback and returns the post's edit link.
+* Result pages are excluded from page caches.
+* Report reasons and the hidden spam-trap label are translatable.
+* Fix a PHP warning when a report failed without an HTTP status.
+* Deleting the plugin removes its settings and internal entries.
+* Styles also load when a form is placed outside the post content, and duplicate CSS rules were removed.
 
 = 0.5.14 =
 * Replace post-meta value searches with non-autoloaded indexed option lookups for submission drafts and imported media.
