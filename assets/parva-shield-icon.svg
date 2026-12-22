@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Parva Shield</title>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10213d"/><stop offset="1" stop-color="#061a3b"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d9ed"/><stop offset=".52" stop-color="#00efbd"/><stop offset="1" stop-color="#1aa7ff"/></linearGradient>
+ <linearGradient id="inner" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0875e8"/><stop offset="1" stop-color="#06264d"/></linearGradient>
+</defs>
+<rect x="12" y="12" width="488" height="488" rx="112" fill="url(#bg)" stroke="#f5fbff" stroke-width="10"/>
+<path d="M256 65 390 111q34 12 34 49v88q0 121-168 194Q88 369 88 248v-88q0-37 34-49z" fill="url(#inner)" stroke="#f7ffff" stroke-width="15" stroke-linejoin="round"/>
+<path d="M256 91 379 133q20 7 20 29v86q0 100-143 164Q113 348 113 248v-86q0-22 20-29z" fill="none" stroke="url(#rim)" stroke-width="17" stroke-linejoin="round"/>
+<path d="M193 198q0-20 20-20h88q68 0 68 66 0 65-68 65h-48v69h-60z" fill="#fff"/>
+<path d="M253 230v43h44q26 0 26-22t-26-21z" fill="#07518d"/>
+<rect x="202" y="344" width="108" height="91" rx="20" fill="#fff"/>
+<path d="M222 344v-20a34 34 0 0 1 68 0v20" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+<circle cx="256" cy="381" r="12" fill="#07518d"/><path d="M256 390v22" stroke="#07518d" stroke-width="9" stroke-linecap="round"/>
+</svg>
